@@ -45,7 +45,7 @@ message SignRequest {
   Algorithm alg = 3;
 
   // Optional lookup hint copied into the signature document when present.
-  // It MUST satisfy the keyid constraints in README.md.
+  // It MUST satisfy the keyid constraints in v1alpha1/README.md.
   optional string keyid = 4;
 
   // Caller-selected output form.

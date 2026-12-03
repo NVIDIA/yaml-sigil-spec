@@ -99,5 +99,6 @@ COPY --from=builder /src/notices/rust/COPYRIGHT-library.html \
 USER builder
 WORKDIR /work
 
-# CONFORMANCE_ROOT defaults to /work; honored verbatim if overridden.
+# CONFORMANCE_ROOT defaults to /work, the parent of versioned suite output.
+# CONFORMANCE_VERSION defaults to v1alpha1 only when unset; other values fail.
 ENTRYPOINT ["/usr/local/bin/rebuild_all"]

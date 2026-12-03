@@ -28,7 +28,7 @@ Do not hide a normative contract change inside a non-normative cleanup.
   material to match the normative source, not the other way around.
 - Treat listed paths as a starting point, not a closed list.
 - Keep source diagrams and rendered images synchronized when both are tracked.
-- Preserve `original-readme.md` unless the request explicitly asks to update
+- Preserve `v1alpha1/original-readme.md` unless the request explicitly asks to update
   historical material.
 - Keep changes scoped to `yaml-sigil-spec`. Coordinate downstream repository
   updates after this repository's change is ready and after it merges.
@@ -65,20 +65,22 @@ Do not hide a normative contract change inside a non-normative cleanup.
 
 3. Review the known non-normative and companion surfaces:
 
-   - `DIAGRAM.md`: API-shape Mermaid diagram, outcome categories, invocation
+   - `v1alpha1/DIAGRAM.md`: API-shape Mermaid diagram, outcome categories, invocation
      errors, stage attribution, and YAML byte-range companion links.
-   - `images/api-flow.svg` and `images/api-flow.png`: high-level Signing API,
+   - `v1alpha1/images/api-flow.svg` and `v1alpha1/images/api-flow.png`:
+     high-level Signing API,
      Transcription API, artifact-form, and Verification API flow.
-   - `images/yaml-artifact-transcription-diagram.svg` and
-     `images/yaml-artifact-transcription-diagram.png`: YAML-form byte ranges,
+   - `v1alpha1/images/yaml-artifact-transcription-diagram.svg` and
+     `v1alpha1/images/yaml-artifact-transcription-diagram.png`: YAML-form byte ranges,
      constrained marker profile, canonical artifact shapes, and glossary terms.
-   - `schema/README.md`: schema alignment notes, JSON Schema limitations, and
+   - `v1alpha1/schema.md`: schema alignment notes, JSON Schema limitations, and
      recommended editing workflow.
-   - `conformance/README.md` and per-subdirectory `conformance/*/README.md`:
+   - `conformance/v1alpha1/README.md` and per-suite `conformance/v1alpha1/*/README.md`:
      fixture inventory, expected outcomes, upstream-source references, and
      documented compromises.
-   - `AGENTS.md` and scoped `AGENTS.md` files: maintenance rules and path maps
-     that describe the changed surfaces.
+   - `v1alpha1/AGENTS.md`: version-specific authority, diagram maintenance,
+     and conformance suite map. Also review the root and any other scoped
+     `AGENTS.md` files governing the changed surfaces.
    - Any changed or newly added Markdown, JSON, SVG, PNG, or diagram source
      that documents, illustrates, indexes, or references the changed behavior.
 
@@ -90,31 +92,31 @@ Do not hide a normative contract change inside a non-normative cleanup.
 
    | Specification change | Companion surfaces to check |
    | --- | --- |
-   | Signing, Transcription, or Verification API method changes | `DIAGRAM.md`, `images/api-flow.svg`, `images/api-flow.png`, API companion links. |
-   | Verifier states, invocation errors, `DecomposeOutcome`, `PreVerifyOutcome`, or stage attribution | `DIAGRAM.md`, `conformance/README.md`, affected conformance subdirectory `README.md` files. |
-   | Artifact decomposition ranges, constrained marker rules, or YAML artifact shapes | `images/yaml-artifact-transcription-diagram.svg`, its PNG sibling, `DIAGRAM.md`, `conformance/yaml-decomposition/README.md`. |
-   | Canonical YAML carrier string values or YAML ↔ protobuf round-trip rules | `conformance/transcoding/README.md` and its paired fixtures. |
-   | `YamlSigilSignature.v1alpha1`, `Algorithm`, `alg`, `keyid`, or `signature` shape changes | `schema/README.md`, `conformance/schema-alignment/README.md`, `conformance/key-id/README.md`, affected algorithm and base64 fixture documentation. |
+   | Signing, Transcription, or Verification API method changes | `v1alpha1/DIAGRAM.md`, `v1alpha1/images/api-flow.svg`, `v1alpha1/images/api-flow.png`, API companion links. |
+   | Verifier states, invocation errors, `DecomposeOutcome`, `PreVerifyOutcome`, or stage attribution | `v1alpha1/DIAGRAM.md`, `conformance/v1alpha1/README.md`, affected conformance subdirectory `README.md` files. |
+   | Artifact decomposition ranges, constrained marker rules, or YAML artifact shapes | `v1alpha1/images/yaml-artifact-transcription-diagram.svg`, its PNG sibling, `v1alpha1/DIAGRAM.md`, `conformance/v1alpha1/yaml-decomposition/README.md`. |
+   | Canonical YAML carrier string values or YAML ↔ protobuf round-trip rules | `conformance/v1alpha1/transcoding/README.md` and its paired fixtures. |
+   | `YamlSigilSignature.v1alpha1`, `Algorithm`, `alg`, `keyid`, or `signature` shape changes | `v1alpha1/schema.md`, `conformance/v1alpha1/schema-alignment/README.md`, `conformance/v1alpha1/key-id/README.md`, affected algorithm and base64 fixture documentation. |
    | Algorithm rule changes | Affected `alg-*` conformance `README.md` files, upstream-source citations, documented fixture compromises. |
-   | Conformance fixture or generator changes | `conformance/README.md`, affected subdirectory `README.md` files, `conformance/AGENTS.md` when maintenance rules change. |
-   | Glossary or terminology changes | `README.md` references, `DIAGRAM.md`, SVG `<title>`, `<desc>`, labels, alt text, and conformance documentation. |
+   | Conformance fixture or generator changes | `conformance/v1alpha1/README.md`, affected subdirectory `README.md` files, `conformance/AGENTS.md` when maintenance rules change. |
+   | Glossary or terminology changes | `v1alpha1/README.md` references, `v1alpha1/DIAGRAM.md`, SVG `<title>`, `<desc>`, labels, alt text, and conformance documentation. |
 
 5. Update diagrams deliberately:
 
-   - Edit Mermaid source in `DIAGRAM.md` when API shape, states, outcomes,
+   - Edit Mermaid source in `v1alpha1/DIAGRAM.md` when API shape, states, outcomes,
      errors, or stage attribution changes.
    - Edit SVG source before rendered PNG output.
-   - For `images/yaml-artifact-transcription-diagram.svg`, follow the checklist
+   - For `v1alpha1/images/yaml-artifact-transcription-diagram.svg`, follow the checklist
      in the SVG header and regenerate the PNG sibling with the documented
      command:
 
      ```shell
      convert -density 120 -background white \
-       images/yaml-artifact-transcription-diagram.svg \
-       images/yaml-artifact-transcription-diagram.png
+       v1alpha1/images/yaml-artifact-transcription-diagram.svg \
+       v1alpha1/images/yaml-artifact-transcription-diagram.png
      ```
 
-   - For `images/api-flow.svg`, update the SVG and PNG together. Use the
+   - For `v1alpha1/images/api-flow.svg`, update the SVG and PNG together. Use the
      repository-approved renderer if one is documented. If no renderer is
      documented or available, record the missing PNG regeneration in the change
      summary.
@@ -148,3 +150,11 @@ Do not hide a normative contract change inside a non-normative cleanup.
    - After merge, coordinate the exact merged commit or tag with
      `yaml-sigil-rs` so it can import affected local artifacts and update
      implementation behavior, tests, and documentation when needed.
+
+## Frozen contract
+
+Editorial and path maintenance across `v1alpha1/`, `algorithms/v1alpha1/`,
+`conformance/v1alpha1/`, and `implementation-kit/v1alpha1/` preserves format,
+algorithms, API contracts, wire identities, semantic fixture bytes, and
+conformance outcomes. The root README and shared collection indexes provide
+project navigation; they do not replace the selected normative sources.

@@ -23,3 +23,5 @@ inputs:
   - git_repo: https://github.com/NVIDIA/yaml-sigil-spec.git
     branch: main
     subdir: proto
+    paths:
+      - yaml_sigil/v1alpha1

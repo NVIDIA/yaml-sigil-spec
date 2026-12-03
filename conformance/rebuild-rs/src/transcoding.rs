@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: Copyright 2026 NVIDIA CORPORATION & AFFILIATES
 // SPDX-License-Identifier: Apache-2.0
 
-//! Generator for `conformance/transcoding/` fixtures.
+//! Generator for `conformance/v1alpha1/transcoding/` fixtures.
 //!
 //! These fixtures exercise the semantic YAML-string and signature-octet
-//! round-trip requirements in `transcoding.md`. The empty, Boolean-like,
+//! round-trip requirements in `v1alpha1/transcoding.md`. The empty, Boolean-like,
 //! null-like, and numeric-looking case categories come from the plain-scalar
 //! tag-resolution patterns in
 //! [YAML 1.2.2 §10.3.2](https://yaml.org/spec/1.2.2/#1032-tag-resolution).
@@ -28,7 +28,7 @@ use yamlsigil_pinned_dir::PinnedDir;
 /// Locally selected payload that satisfies the YAML envelope requirements.
 const PAYLOAD: &[u8] = b"payload: example\n";
 
-/// YAML spelling of algorithm slot `1`, as assigned by `README.md`.
+/// YAML spelling of algorithm slot `1`, as assigned by `v1alpha1/README.md`.
 const YAML_ALG: &str = "ED25519_PUREEDDSA_RAW_RS64_CANONICAL";
 
 /// Protobuf enum number for the same slot, as assigned by

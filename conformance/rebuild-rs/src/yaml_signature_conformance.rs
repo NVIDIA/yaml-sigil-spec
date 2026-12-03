@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: Copyright 2026 NVIDIA CORPORATION & AFFILIATES
 // SPDX-License-Identifier: Apache-2.0
 
-//! Generator for `conformance/yaml-signature-conformance/` fixtures.
+//! Generator for `conformance/v1alpha1/yaml-signature-conformance/` fixtures.
 //!
-//! Drives the [`verification-api.md`](../../verification-api.md)
+//! Drives the [`v1alpha1/verification-api.md`](../../../v1alpha1/verification-api.md)
 //! "Structural Rules By Form" and "Conformance Profiles" sections as
 //! they manifest on the YAML form. The fixtures cover the YAML
 //! signature-carrier byte limit, required `schema` identity, document count,
@@ -22,7 +22,7 @@
 //!
 //! ## Bounded carrier profile
 //!
-//! `verification-api.md` limits the markerless carrier to 16,384 octets
+//! `v1alpha1/verification-api.md` limits the markerless carrier to 16,384 octets
 //! and requires implementation-documented parser-resource bounds. It also
 //! requires exactly one YAML document through EOF, a mapping root, and YAML
 //! string values for the declared fields. YAML document markers and explicit
@@ -31,7 +31,7 @@
 //!
 //! ## Schema identity
 //!
-//! `verification-api.md` requires the YAML `schema` value to equal
+//! `v1alpha1/verification-api.md` requires the YAML `schema` value to equal
 //! `YamlSigilSignature.v1alpha1`. A wrong value or missing required
 //! key fails metadata extraction under every conformance profile.
 

@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: Copyright 2026 NVIDIA CORPORATION & AFFILIATES
 // SPDX-License-Identifier: Apache-2.0
 
-//! Generator for `conformance/key-id/` fixtures.
+//! Generator for `conformance/v1alpha1/key-id/` fixtures.
 //!
 //! The `keyid` field is an optional UTF-8 string bounded by 1..=1024
-//! UTF-8 *octets* with CR and LF excluded. The repo-level `README.md`
+//! UTF-8 *octets* with CR and LF excluded. The repo-level `v1alpha1/README.md`
 //! "The Signature Document" section is normative. The JSON Schema
 //! (`schema/YamlSigilSignature.v1alpha1.schema.json`) uses
 //! `maxLength: 1024`, which in JSON Schema is measured in *code
@@ -83,7 +83,7 @@ const MARKER_INJECTION_KEYID: &str = "kid\n\
      schema: YamlSigilSignature.v1alpha1\n\
      alg: ED25519_PUREEDDSA_RAW_RS64_CANONICAL #";
 
-/// Markerless carrier rejected by YAML Compose under `transcription-api.md`.
+/// Markerless carrier rejected by YAML Compose under `v1alpha1/transcription-api.md`.
 fn marker_injection_carrier(sig: &str) -> Vec<u8> {
     format!(
         "schema: YamlSigilSignature.v1alpha1\n\

@@ -8,8 +8,8 @@ follow this prompt. This file does not need to be edited.
 Implement `YamlSigil.v1alpha1` in `<TARGET_LANGUAGE>` for
 `<TARGET_ECOSYSTEM>`. Produce source, tests, and developer documentation.
 
-Before writing code, read this kit's [README.md](./README.md), the human
-entry point, and [AGENTS.md](./AGENTS.md), the entry point for agents with a
+Before writing code, read this kit's [README.md](README.md), the human
+entry point, and [AGENTS.md](AGENTS.md), the entry point for agents with a
 local copy. Read them together with this prompt even if you arrived here
 directly. They provide complementary context, clarifications, and workflow
 guidance. Follow the "Build an implementation" guidance in `AGENTS.md`;
@@ -96,7 +96,7 @@ specification. Generated protobuf types provide serialization only.
 They do not implement any YamlSigil semantic or security rule.
 
 Read the specification's
-[Known Deficiencies](https://github.com/NVIDIA/yaml-sigil-spec#known-deficiencies)
+[Known Deficiencies](https://github.com/NVIDIA/yaml-sigil-spec/blob/main/v1alpha1/README.md#known-deficiencies)
 before designing around a conformance profile. Strict inner-protobuf
 conformance is not reachable with stock protobuf tooling, and an implementation
 that cannot reject unknown fields and duplicate known singular fields advertises
@@ -118,7 +118,7 @@ implementation's control, the less the implementation can promise about
 conformance, and the more of that guarantee the caller accepts.
 
 Use the specification's
-`implementation-kit/conformance-manifest.json` to discover fixture cases.
+`implementation-kit/v1alpha1/conformance-manifest.json` to discover fixture cases.
 Follow every linked suite `README.md` and supporting sidecar for invocation
 material, precise expected behavior, and provenance. The normative fixture
 documentation and fixture bytes override the non-normative manifest if they
@@ -134,7 +134,7 @@ where the portable fixtures intentionally cannot prescribe a library-specific
 counter.
 
 Include a lightweight runnable signing and verification example, following
-the kit README's [example walkthroughs](./README.md#ship-a-runnable-example).
+the kit README's [example walkthroughs](README.md#ship-a-runnable-example).
 Use an executable, script, notebook, or equivalent that fits
 `<TARGET_ECOSYSTEM>`; its conventions take precedence over the illustrative
 command-line shape. Use the offline flow of the Rust `github-keys` example

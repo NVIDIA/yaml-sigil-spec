@@ -1,14 +1,14 @@
 // SPDX-FileCopyrightText: Copyright 2026 NVIDIA CORPORATION & AFFILIATES
 // SPDX-License-Identifier: Apache-2.0
 
-//! Generator for `conformance/yaml-decomposition/` fixtures.
+//! Generator for `conformance/v1alpha1/yaml-decomposition/` fixtures.
 //!
-//! ## Constrained marker profile — `artifact-decomposition.md`
+//! ## Constrained marker profile — `v1alpha1/artifact-decomposition.md`
 //!
 //! The `YamlSigil` artifact is split by a single literal line that
 //! begins at column zero and contains only the three octets `0x2D 0x2D
 //! 0x2D` followed by `0x0A` (LF) or `0x0D 0x0A` (CRLF). The repo-level
-//! `artifact-decomposition.md` states:
+//! `v1alpha1/artifact-decomposition.md` states:
 //!
 //! > The marker MUST be the byte sequence `0x2D 0x2D 0x2D` (`---`)
 //! > occurring at column zero of a line and immediately followed by
@@ -18,7 +18,7 @@
 //! > the *last* marker in the artifact; everything before `M` is the
 //! > payload, everything from `M` onward is the signature document.
 //!
-//! ## Encoding preconditions — `artifact-decomposition.md`
+//! ## Encoding preconditions — `v1alpha1/artifact-decomposition.md`
 //!
 //! The same document makes encoding checks the first step:
 //!

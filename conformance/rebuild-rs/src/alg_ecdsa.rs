@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright 2026 NVIDIA CORPORATION & AFFILIATES
 // SPDX-License-Identifier: Apache-2.0
 
-//! Generator for `conformance/alg-ecdsa/` fixtures.
+//! Generator for `conformance/v1alpha1/alg-ecdsa/` fixtures.
 //!
 //! This module composes [`crate::p256`] with SHA-256 from the `sha2` crate.
 //! The P-256 module carries Version 2.0 domain parameters from *Standards for
@@ -317,7 +317,7 @@ pub fn generate(dir: &PinnedDir) -> std::io::Result<()> {
             concat!(
                 "# Range-rejection fixtures. Wire rule: 0 < R < n and 0 < S < n.\n",
                 "# Provenance: Standards for Efficient Cryptography 2 (SEC 2), Version 2.0 §2.4.2.\n",
-                "# Standards-derived values are not relicensed under Apache-2.0; see ../../THIRD_PARTY_NOTICES.md.\n",
+                "# Standards-derived values are not relicensed under Apache-2.0; see ../../../THIRD_PARTY_NOTICES.md.\n",
                 "# Algorithm enabled: ECDSA_SECP256R1_SHA256_RAW_RS64.\n",
                 "# YAML signatures use canonical URL-safe, unpadded base64.\n",
                 "# payload: {payload_hex}\n",
@@ -375,7 +375,7 @@ pub fn generate(dir: &PinnedDir) -> std::io::Result<()> {
             concat!(
                 "# Non-fixed-width signature encodings.\n",
                 "# Provenance: Standards for Efficient Cryptography 1 (SEC 1), Version 2.0 §C.5.\n",
-                "# Standards-derived encodings are not relicensed under Apache-2.0; see ../../THIRD_PARTY_NOTICES.md.\n",
+                "# Standards-derived encodings are not relicensed under Apache-2.0; see ../../../THIRD_PARTY_NOTICES.md.\n",
                 "# Algorithm enabled: ECDSA_SECP256R1_SHA256_RAW_RS64.\n",
                 "# YAML signatures use canonical URL-safe, unpadded base64.\n",
                 "# payload: {payload_hex}\n",
@@ -396,7 +396,7 @@ pub fn generate(dir: &PinnedDir) -> std::io::Result<()> {
             concat!(
                 "# Point at infinity (identity O) — MUST be rejected as KeyResolutionFailure.\n\n",
                 "# Standards for Efficient Cryptography 1 (SEC 1) §2.3.3 represents O as the single octet 0x00.\n",
-                "# Provenance and patent/IP caveat: see ../../THIRD_PARTY_NOTICES.md.\n",
+                "# Provenance and patent/IP caveat: see ../../../THIRD_PARTY_NOTICES.md.\n",
                 "Q-encoded-as-O-single-byte: 00\n\n",
                 "# Some implementations might be presented with an all-zero 65-octet\n",
                 "# string (04 || 0...0 || 0...0). This is also NOT a valid public key\n",
@@ -574,7 +574,7 @@ fn emit_acvp_anchored_fixture(dir: &PinnedDir) -> std::io::Result<()> {
                 "# NIST ACVP-Server FIPS 186-5 ECDSA SigGen AFT vector.\n",
                 "# Source:        https://github.com/{repo} @ {commit}\n",
                 "# Upstream path: {path}\n",
-                "# (see vendor/acvp/README.md for the manual-verification hash steps)\n",
+                "# (see ../../rebuild-rs/vendor/acvp/README.md for the manual-verification hash steps)\n",
                 "#\n",
                 "# tgId:        {tg_id}\n",
                 "# tcId:        {tc_id}\n",

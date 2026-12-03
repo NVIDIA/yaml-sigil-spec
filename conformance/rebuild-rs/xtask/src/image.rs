@@ -16,6 +16,7 @@ const DOCKER_GUIDANCE: &str = "Set up Docker Engine: https://docs.docker.com/eng
 const BUILDAH_GUIDANCE: &str =
     "Set up Buildah: https://github.com/containers/buildah/blob/main/install.md";
 static NEXT_TEMP: AtomicU64 = AtomicU64::new(0);
+const CONFORMANCE_VERSION: &str = "v1alpha1";
 
 fn engine_program(engine: ImageEngine) -> &'static str {
     match engine {
@@ -74,7 +75,7 @@ fn build_command(root: &Path, engine: ImageEngine, tag: &str) -> Invocation {
 pub(crate) fn run(root: &Path, args: &ImageArgs, runner: &mut impl Runner) -> io::Result<()> {
     let engine = select_engine(args.engine, root, runner)?;
     runner.run(&build_command(root, engine, &args.tag))?;
-    let source = root.join("conformance");
+    let source = root.join("conformance").join(CONFORMANCE_VERSION);
     let expected = fixture_files(&source)?;
     if expected.is_empty() {
         return Err(io::Error::other(
@@ -85,13 +86,16 @@ pub(crate) fn run(root: &Path, args: &ImageArgs, runner: &mut impl Runner) -> io
     let work = temporary.path.join("fixtures");
     fs::create_dir(&work)?;
     fs::set_permissions(&work, fs::Permissions::from_mode(0o777))?;
+    let version_work = work.join(CONFORMANCE_VERSION);
+    fs::create_dir(&version_work)?;
+    fs::set_permissions(&version_work, fs::Permissions::from_mode(0o777))?;
     for suite in fixture_suites(&source)? {
-        let path = work.join(suite);
+        let path = version_work.join(suite);
         fs::create_dir(&path)?;
         fs::set_permissions(path, fs::Permissions::from_mode(0o777))?;
     }
     let result = run_smoke(root, engine, &args.tag, &temporary.name, &work, runner)
-        .and_then(|()| verify_fixtures(&expected, &work));
+        .and_then(|()| verify_fixtures(&expected, &version_work));
     let cleanup = temporary.remove();
     combine_cleanup(result, cleanup)?;
     println!(
@@ -123,6 +127,8 @@ fn run_smoke(
                         name,
                         "--network",
                         "none",
+                        "--env",
+                        "CONFORMANCE_VERSION=v1alpha1",
                         "--mount",
                         &mount,
                         tag,
@@ -142,6 +148,8 @@ fn run_smoke(
                     &[
                         "run",
                         "--network=none",
+                        "--env",
+                        "CONFORMANCE_VERSION=v1alpha1",
                         "--volume",
                         &mount,
                         name,

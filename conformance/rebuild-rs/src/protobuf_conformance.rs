@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright 2026 NVIDIA CORPORATION & AFFILIATES
 // SPDX-License-Identifier: Apache-2.0
 
-//! Generator for `conformance/protobuf-conformance/` fixtures.
+//! Generator for `conformance/v1alpha1/protobuf-conformance/` fixtures.
 //!
 //! ## Last-one-wins for scalar / singular submessage fields
 //!
@@ -36,7 +36,7 @@
 //! > Proto3 messages preserve unknown fields and include them during
 //! > parsing and in the serialized output, which matches proto2 behavior.
 //!
-//! `transcription-api.md` (the repo-level spec) interprets that
+//! `v1alpha1/transcription-api.md` (the repo-level spec) interprets that
 //! latitude with `OuterConformance` levels (`STRICT`, `PERMISSIVE`,
 //! `SIGNATURE_STRICT`). The fixtures below pin the on-wire bytes that
 //! drive each level's decision.

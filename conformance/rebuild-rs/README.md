@@ -1,6 +1,6 @@
 # conformance/rebuild-rs
 
-This workspace generates the fixtures under `conformance/`. The generator's
+This workspace generates the fixtures under `conformance/v1alpha1/`. The generator's
 external dependencies are exact-pinned in `Cargo.toml`. The workspace uses
 these dependencies:
 
@@ -16,7 +16,7 @@ these dependencies:
   certificate verifier.
 
 `Cargo.lock` records the full transitive dependency graph. Regeneration must
-reproduce every fixture in `conformance/` byte-for-byte unless the
+reproduce every fixture in `conformance/v1alpha1/` byte-for-byte unless the
 specification and generator change together.
 
 The generator incorporates identified standards and test-vector material that
@@ -24,7 +24,7 @@ is not relicensed under Apache-2.0. Its source attribution, copying conditions,
 warranty disclaimers, and patent/IP caveats are recorded in
 [`../../THIRD_PARTY_NOTICES.md`](../../THIRD_PARTY_NOTICES.md).
 
-See [`../README.md`](../README.md) for the Docker build and run
+See [`../README.md`](../v1alpha1/README.md) for the Docker build and run
 instructions. The repository root is the build context so the image can
 include `LICENSE` and `THIRD_PARTY_NOTICES.md`.
 
@@ -76,7 +76,7 @@ rebuild-rs/
 The `vendor/` tree contains pinned test-vector snapshots. Each subdirectory's
 `README.md` records its upstream source, commit, and verification commands:
 
-- [`vendor/acvp/README.md`](./vendor/acvp/README.md) — NIST
+- [`vendor/acvp/README.md`](vendor/acvp/README.md) — NIST
   ACVP-Server ECDSA SigGen FIPS 186-5 test vectors.
 
 To refresh a vendored file, use the corresponding xtask subcommand:
@@ -101,7 +101,7 @@ limits. Tests cover each exact boundary and one value beyond it.
 ## Running locally without Docker
 
 The native flow requires Linux and a mounted `/proc`. Use the Docker workflow
-from [`../README.md`](../README.md) on other host operating systems.
+from [`../README.md`](../v1alpha1/README.md) on other host operating systems.
 
 ```shell
 cd conformance/rebuild-rs
@@ -109,7 +109,10 @@ CONFORMANCE_ROOT="$(realpath ..)" cargo run --release --locked
 ```
 
 `CONFORMANCE_ROOT` defaults to `/work` (the Docker mount point); set
-it explicitly when running outside the container.
+it explicitly when running outside the container. `CONFORMANCE_VERSION`
+defaults to `v1alpha1` only when unset. Empty and unsupported values fail
+before writes. Output goes to `<root>/v1alpha1/<suite>` through pinned
+version and suite directories.
 
 ## Local validation
 
@@ -174,7 +177,7 @@ tree on success or failure. The default tag is
 
 The runtime image includes the pinned ACVP snapshot at `/src/vendor/acvp`,
 where the generator reads it. The manual Docker and native rebuild commands
-remain available above and in [`../README.md`](../README.md).
+remain available above and in [`../README.md`](../v1alpha1/README.md).
 
 The full command and maintenance contract is in
 [`xtask/AGENTS.md`](xtask/AGENTS.md).

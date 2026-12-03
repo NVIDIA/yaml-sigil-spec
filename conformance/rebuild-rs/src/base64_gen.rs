@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright 2026 NVIDIA CORPORATION & AFFILIATES
 // SPDX-License-Identifier: Apache-2.0
 
-//! Generator for `conformance/base64/` fixtures.
+//! Generator for `conformance/v1alpha1/base64/` fixtures.
 //!
 //! Drives the strict YamlSigil base64 profile (URL-safe alphabet,
 //! unpadded, no whitespace, no non-zero trailing bits) against the
