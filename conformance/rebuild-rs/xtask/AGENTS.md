@@ -126,3 +126,7 @@ report freshness, image-engine selection and cleanup, and all existing
 candidate and ACVP security boundaries. Use fakes for external-tool failure
 paths, then run representative local coverage and image commands when their
 prerequisites are available. Keep all executable outputs local and ephemeral.
+
+The image smoke test selects `conformance/v1alpha1/`, prepares versioned
+output directories, and passes `CONFORMANCE_VERSION=v1alpha1` to either
+engine. Compare the generated version tree with that same source inventory.

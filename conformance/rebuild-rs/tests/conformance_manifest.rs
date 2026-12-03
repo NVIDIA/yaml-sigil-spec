@@ -79,7 +79,7 @@ fn repository_root() -> PathBuf {
 }
 
 fn manifest_path(root: &Path) -> PathBuf {
-    root.join("implementation-kit/conformance-manifest.json")
+    root.join("implementation-kit/v1alpha1/conformance-manifest.json")
 }
 
 fn load_manifest(root: &Path) -> Manifest {
@@ -94,7 +94,7 @@ fn fixture_assets(root: &Path) -> Result<BTreeSet<String>, String> {
     let mut assets = BTreeSet::new();
 
     for suite_id in FIXTURE_SUITES {
-        let directory = root.join("conformance").join(suite_id);
+        let directory = root.join("conformance/v1alpha1").join(suite_id);
         let entries = fs::read_dir(&directory)
             .map_err(|error| format!("failed to read {}: {error}", directory.display()))?;
 
@@ -119,7 +119,7 @@ fn fixture_assets(root: &Path) -> Result<BTreeSet<String>, String> {
                     name.to_string_lossy()
                 )
             })?;
-            assets.insert(format!("conformance/{suite_id}/{file_name}"));
+            assets.insert(format!("conformance/v1alpha1/{suite_id}/{file_name}"));
         }
     }
 
@@ -174,7 +174,7 @@ fn validate_manifest(manifest: &Manifest, root: &Path) -> Result<(), Vec<String>
             errors.push(format!("duplicate suite id: {}", suite.id));
         }
 
-        let expected_readme = format!("conformance/{}/README.md", suite.id);
+        let expected_readme = format!("conformance/v1alpha1/{}/README.md", suite.id);
         if suite.readme != expected_readme || !root.join(&suite.readme).is_file() {
             errors.push(format!(
                 "suite {} README must reference existing {expected_readme}",
@@ -231,7 +231,7 @@ fn validate_manifest(manifest: &Manifest, root: &Path) -> Result<(), Vec<String>
                 }
             }
 
-            let required_prefix = format!("conformance/{}/", suite.id);
+            let required_prefix = format!("conformance/v1alpha1/{}/", suite.id);
             for asset in &case.assets {
                 let asset_path = Path::new(asset);
                 if !is_safe_relative_path(asset_path) || !asset.starts_with(&required_prefix) {
@@ -347,7 +347,7 @@ fn nonexistent_asset_reference_is_rejected() {
     let mut manifest = load_manifest(&root);
     manifest.suites[0].cases[0]
         .assets
-        .push("conformance/yaml-decomposition/does-not-exist.yaml".to_string());
+        .push("conformance/v1alpha1/yaml-decomposition/does-not-exist.yaml".to_string());
     assert_validation_error(&manifest, "references nonexistent asset");
 }
 
@@ -363,12 +363,11 @@ impl RebuiltFixtures {
         ));
         fs::create_dir(&path).expect("create temporary fixture root");
         let fixtures = Self(path);
-        for suite in FIXTURE_SUITES {
-            fs::create_dir(fixtures.0.join(suite)).expect("create fixture suite directory");
-        }
+        fs::create_dir(fixtures.0.join("v1alpha1")).expect("create version directory");
         let output = Command::new(env!("CARGO_BIN_EXE_rebuild_all"))
             .current_dir(env!("CARGO_MANIFEST_DIR"))
             .env("CONFORMANCE_ROOT", &fixtures.0)
+            .env_remove("CONFORMANCE_VERSION")
             .output()
             .expect("run fixture rebuilder");
         assert!(
@@ -492,11 +491,11 @@ fn regeneration_matches_every_committed_fixture() {
     let generated_assets = FIXTURE_SUITES
         .iter()
         .flat_map(|suite| {
-            fs::read_dir(rebuilt.0.join(suite))
+            fs::read_dir(rebuilt.0.join("v1alpha1").join(suite))
                 .unwrap()
                 .map(|entry| {
                     let name = entry.unwrap().file_name().into_string().unwrap();
-                    format!("conformance/{suite}/{name}")
+                    format!("conformance/v1alpha1/{suite}/{name}")
                 })
                 .collect::<Vec<_>>()
         })
@@ -550,7 +549,7 @@ fn malformed_signature_counterparts_match_in_both_forms() {
             ),
             _ => unreachable!(),
         };
-        let suite_root = root.join("conformance").join(suite_id);
+        let suite_root = root.join("conformance/v1alpha1").join(suite_id);
         let protobuf = fs::read(suite_root.join(format!("{stem}.binpb"))).unwrap();
         let yaml = fs::read(suite_root.join(format!("{stem}.yaml"))).unwrap();
         let (proto_payload, proto_algorithm, proto_signature) = protobuf_signature(&protobuf);
@@ -586,7 +585,7 @@ fn malformed_signature_counterparts_match_in_both_forms() {
             let asset = format!("{stem}.{extension}");
             assert!(case
                 .assets
-                .contains(&format!("conformance/{suite_id}/{asset}")));
+                .contains(&format!("conformance/v1alpha1/{suite_id}/{asset}")));
             assert!(case.expectations.iter().any(|expectation| {
                 expectation.kind == "verifier_state"
                     && expectation.details["value"] == "VERIFIER_STATE_MALFORMED_ATTEMPTED_SIGNED"
@@ -604,5 +603,76 @@ fn malformed_signature_counterparts_match_in_both_forms() {
             assert!(lines.next().unwrap().contains("config.public_key_handle="));
             assert_eq!(lines.next(), Some("Expected: MalformedAttemptedSigned"));
         }
+    }
+}
+
+#[test]
+fn version_selection_rejects_invalid_values_before_writes() {
+    for version in ["", "v1alpha2", "../escape", "/tmp/escape"] {
+        static NEXT: AtomicU64 = AtomicU64::new(0);
+        let root = std::env::temp_dir().join(format!(
+            "yamlsigil-invalid-version-{}-{}",
+            std::process::id(),
+            NEXT.fetch_add(1, Ordering::Relaxed)
+        ));
+        fs::create_dir(&root).unwrap();
+        let output = Command::new(env!("CARGO_BIN_EXE_rebuild_all"))
+            .env("CONFORMANCE_ROOT", &root)
+            .env("CONFORMANCE_VERSION", version)
+            .output()
+            .unwrap();
+        assert!(!output.status.success());
+        assert!(String::from_utf8_lossy(&output.stderr).contains("CONFORMANCE_VERSION"));
+        assert_eq!(fs::read_dir(&root).unwrap().count(), 0);
+        fs::remove_dir(root).unwrap();
+    }
+}
+
+#[test]
+fn explicit_version_matches_default_and_rejects_symlinked_directories() {
+    let rebuilt = RebuiltFixtures::new();
+    let run = || {
+        Command::new(env!("CARGO_BIN_EXE_rebuild_all"))
+            .current_dir(env!("CARGO_MANIFEST_DIR"))
+            .env("CONFORMANCE_ROOT", &rebuilt.0)
+            .env("CONFORMANCE_VERSION", "v1alpha1")
+            .output()
+            .unwrap()
+    };
+    let expected =
+        rebuilt.read("conformance/v1alpha1/alg-ed25519/rfc8032-vec1-empty-message.binpb");
+    assert!(run().status.success());
+    assert_eq!(
+        rebuilt.read("conformance/v1alpha1/alg-ed25519/rfc8032-vec1-empty-message.binpb"),
+        expected
+    );
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::symlink;
+        let suite = rebuilt.0.join("v1alpha1/yaml-decomposition");
+        fs::remove_dir_all(&suite).unwrap();
+        symlink(std::env::temp_dir(), &suite).unwrap();
+        assert!(!run().status.success());
+        fs::remove_file(suite).unwrap();
+        fs::remove_dir_all(rebuilt.0.join("v1alpha1")).unwrap();
+        symlink(std::env::temp_dir(), rebuilt.0.join("v1alpha1")).unwrap();
+        assert!(!run().status.success());
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn legacy_images_link_to_versioned_sources() {
+    let root = repository_root();
+    for name in [
+        "api-flow.png",
+        "api-flow.svg",
+        "yaml-artifact-transcription-diagram.png",
+        "yaml-artifact-transcription-diagram.svg",
+    ] {
+        let legacy = root.join("images").join(name);
+        let target = Path::new("../v1alpha1/images").join(name);
+        assert_eq!(fs::read_link(&legacy).unwrap(), target);
+        assert!(legacy.is_file(), "missing image at {}", legacy.display());
     }
 }

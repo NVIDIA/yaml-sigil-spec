@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright 2026 NVIDIA CORPORATION & AFFILIATES
 // SPDX-License-Identifier: Apache-2.0
 
-//! Generator for `conformance/alg-ed25519/` fixtures.
+//! Generator for `conformance/v1alpha1/alg-ed25519/` fixtures.
 //!
 //! ## Test vectors — RFC 8032 §7.1
 //!
@@ -187,7 +187,7 @@ pub fn generate(dir: &PinnedDir) -> std::io::Result<()> {
         &format!(
             concat!(
                 "# RFC 8032 §7.1 Test 1 (empty message)\n",
-                "# Provenance: RFC 8032 §7.1 test-vector values; see ../../THIRD_PARTY_NOTICES.md.\n",
+                "# Provenance: RFC 8032 §7.1 test-vector values; see ../../../THIRD_PARTY_NOTICES.md.\n",
                 "# seed: {seed}\n",
                 "# public_key: {pub_}\n",
                 "# message (signed bytes): (empty)\n",
@@ -217,7 +217,7 @@ pub fn generate(dir: &PinnedDir) -> std::io::Result<()> {
         &format!(
             concat!(
                 "# RFC 8032 §7.1 Test 2 (one-byte message 0x72 = 'r')\n",
-                "# Provenance: RFC 8032 §7.1 test-vector values; see ../../THIRD_PARTY_NOTICES.md.\n",
+                "# Provenance: RFC 8032 §7.1 test-vector values; see ../../../THIRD_PARTY_NOTICES.md.\n",
                 "# seed: {seed}\n",
                 "# public_key: {pub_}\n",
                 "# message (signed bytes): {msg}\n",
@@ -300,7 +300,7 @@ pub fn generate(dir: &PinnedDir) -> std::io::Result<()> {
         &format!(
             concat!(
                 "# Three canonical-encoding rejection fixtures.\n",
-                "# Provenance: RFC 8032 §§5.1 and 7.1 values; see ../../THIRD_PARTY_NOTICES.md.\n",
+                "# Provenance: RFC 8032 §§5.1 and 7.1 values; see ../../../THIRD_PARTY_NOTICES.md.\n",
                 "# RFC-derived values are not relicensed under Apache-2.0.\n",
                 "# All use payload = (empty), public_key = RFC 8032 §7.1 Test 1's public key.\n",
                 "# The S-boundary fixtures retain Test 1's valid R component.\n",
@@ -328,7 +328,7 @@ pub fn generate(dir: &PinnedDir) -> std::io::Result<()> {
                 "# Each line is a 32-octet public key in hex (lower-case).\n",
                 "# Source: Chalkias, Garillot, Nikolaenko, \"Taming the Many EdDSAs\"\n",
                 "# (IACR ePrint 2020/1244) Table 1 and Appendix B.\n",
-                "# Reordered from the paper; see ../../THIRD_PARTY_NOTICES.md.\n\n",
+                "# Reordered from the paper; see ../../../THIRD_PARTY_NOTICES.md.\n\n",
                 "# Expected: a verifier configured with any of these as\n",
                 "# config.public_key_handle MUST return KeyResolutionFailure.\n\n",
                 "{small_order_lines}",
@@ -343,7 +343,7 @@ pub fn generate(dir: &PinnedDir) -> std::io::Result<()> {
         &format!(
             concat!(
                 "# Stable re-signing.\n",
-                "# Provenance: RFC 8032 §7.1 Test 1 values; see ../../THIRD_PARTY_NOTICES.md.\n",
+                "# Provenance: RFC 8032 §7.1 Test 1 values; see ../../../THIRD_PARTY_NOTICES.md.\n",
                 "# Sign (seed, message) twice; both invocations MUST produce byte-identical signatures.\n\n",
                 "seed:               {seed}\n",
                 "public_key:         {pub_}\n",

@@ -7,7 +7,7 @@ follow the documentation **style guide** in the repository-root
 dialect target.
 
 All
-generator source lives under [`rebuild-rs/`](./rebuild-rs/), a Rust
+generator source lives under [`rebuild-rs/`](rebuild-rs/), a Rust
 crate with dependencies pinned in `Cargo.toml` + `Cargo.lock`. The
 repository policy is: **the `rebuild-rs` tree is authoritative for
 fixture content**. If a fixture and its generator disagree, the
@@ -26,7 +26,7 @@ repository's commit history. Concretely:
    in the same `README.md` (RFC 8032, FIPS / NIST CAVP / ACVP,
    *Standards for Efficient Cryptography 1 (SEC 1)*, etc.) using the
    matching generator module under
-   [`rebuild-rs/src/`](./rebuild-rs/src/).
+   [`rebuild-rs/src/`](rebuild-rs/src/).
 3. External generator dependencies are minimal and exact-pinned in
    `rebuild-rs/Cargo.toml`, grouped by role:
    - Crypto primitives (used by the hand-rolled implementations
@@ -91,9 +91,11 @@ conformance/
 │   └── xtask/                 (developer-only commands; workspace member,
 │                               excluded from default-members so a bare
 │                               `cargo build` builds only the rebuilder)
-└── <subdir>/            (one per spec surface; fixture data only)
-    ├── README.md        (inventory, expected outcomes, upstream sources)
-    └── <fixture files>
+└── v1alpha1/            (functionally frozen fixture collection)
+    ├── README.md        (version-specific fixture index)
+    └── <suite>/         (one per spec surface; fixture data only)
+        ├── README.md    (inventory, expected outcomes, upstream sources)
+        └── <fixture files>
 ```
 
 The per-subdirectory READMEs document **inventory and expected
@@ -111,7 +113,7 @@ For any spec change that touches conformance behavior:
    `rebuild-rs/src/` if the change alters input bytes, expected
    outcomes, or upstream-source references.
 3. Re-run the rebuild (Docker or local `cargo` — see
-   `conformance/README.md`). Confirm the new output matches the
+   `conformance/v1alpha1/README.md`). Confirm the new output matches the
    intent of the spec change.
 4. Update the subdirectory's `README.md` if the fixture inventory,
    expected outcomes, or upstream sources changed.
@@ -119,7 +121,7 @@ For any spec change that touches conformance behavior:
    (e.g., a new algorithm slot): add a new module under
    `rebuild-rs/src/`, register it in `main.rs`'s `SUBDIRS` const,
    create the new subdirectory with its `README.md`, and add a
-   top-level entry in [`conformance/README.md`](./README.md).
+   top-level entry in [`conformance/v1alpha1/README.md`](v1alpha1/README.md).
 6. Run `cargo xtask check` from the repository root. It performs the Markdown,
    Buf, JSON Schema, formatting, linting, test, and dependency-audit checks
    required by the top-level [`AGENTS.md`](../AGENTS.md). Conformance fixtures
@@ -226,3 +228,13 @@ The `conformance/` tree is open for editing by any agent or human
 working on this repository. The constraint is the audit-replay property
 above: changes MUST keep the generator-fixture pair consistent and MUST
 keep the upstream-source citation accurate.
+
+## Version selection and frozen fixtures
+
+The ten frozen suites live under `v1alpha1/`. The shared generator remains
+under `rebuild-rs/`; its native and offline-container paths select the same
+version. `CONFORMANCE_ROOT` is the parent output directory, and output goes
+to `<root>/v1alpha1/<suite>`. `CONFORMANCE_VERSION` defaults to `v1alpha1`
+only when unset. Reject empty and unsupported values before writes, and pin
+both version and suite directories without following symlinks. Preserve
+semantic fixture bytes and expected outcomes during path maintenance.

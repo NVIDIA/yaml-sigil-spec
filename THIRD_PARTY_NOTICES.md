@@ -62,7 +62,7 @@ contents were not modified.
 The local generator in `conformance/rebuild-rs/src/acvp.rs` and
 `conformance/rebuild-rs/src/alg_ecdsa.rs` selects and repackages one record
 into
-`conformance/alg-ecdsa/acvp-fips186-5-p256-sha256-tc131.binpb` and its
+`conformance/v1alpha1/alg-ecdsa/acvp-fips186-5-p256-sha256-tc131.binpb` and its
 expected-result sidecar. Those derived formats are not NIST publications, and
 NIST does not endorse them.
 
@@ -76,7 +76,7 @@ of:
 > FIPS 180-4, <https://doi.org/10.6028/NIST.FIPS.180-4>.
 
 The local uses are in
-`algorithms/02-ECDSA_SECP256R1_SHA256_RAW_RS64.md` and
+`algorithms/v1alpha1/02-ECDSA_SECP256R1_SHA256_RAW_RS64.md` and
 `conformance/rebuild-rs/src/alg_ecdsa.rs`. The generator calls the locked
 `sha2` crate rather than copying FIPS 180-4's implementation tables. That
 crate's automatic notice collection is described below.
@@ -95,7 +95,7 @@ NIST technical publications and data are provided as-is, without warranties,
 and NIST does not grant patent rights through publication.
 
 The FIPS 186-5 uses are in
-`algorithms/02-ECDSA_SECP256R1_SHA256_RAW_RS64.md`,
+`algorithms/v1alpha1/02-ECDSA_SECP256R1_SHA256_RAW_RS64.md`,
 `conformance/rebuild-rs/src/p256.rs`, and
 `conformance/rebuild-rs/src/alg_ecdsa.rs`. NIST's general copyright and
 disclaimer policy is <https://www.nist.gov/copyrights-disclaimers>. These
@@ -153,7 +153,7 @@ intellectual-property-rights caveat. RFC test-vector octets remain unchanged;
 Rust literals, YAML base64, protobuf framing, sidecars, and YamlSigil state
 terminology are identified adaptations.
 
-The three `noncanonical-*.yaml` fixtures in `conformance/alg-ed25519/`
+The three `noncanonical-*.yaml` fixtures in `conformance/v1alpha1/alg-ed25519/`
 repackage the existing malformed-signature protobuf fixtures using the same
 payload and signature octets. These locally constructed rejection cases use
 the cited RFC parameters and Test 1 values; they are not additional RFC test
@@ -218,7 +218,7 @@ and four-row encoding table from section 3 of:
 
 The local excerpt is in `conformance/rebuild-rs/src/key_id.rs`. It supports
 the `U+1F600` 1024-octet and 1028-octet boundary fixtures under
-`conformance/key-id/`.
+`conformance/v1alpha1/key-id/`.
 
 RFC 3629 section 18 states:
 
@@ -270,9 +270,9 @@ Buffers encoding and proto3 language documentation:
 - Local files: `conformance/rebuild-rs/src/wire.rs`,
   `conformance/rebuild-rs/src/protobuf_conformance.rs`, and
   `conformance/rebuild-rs/src/schema_alignment.rs`.
-- Derived data: `conformance/protobuf-conformance/`,
-  `conformance/schema-alignment/`, and every generated `.binpb` fixture that
-  uses the shared wire helpers.
+- Derived data: `conformance/v1alpha1/protobuf-conformance/`,
+  `conformance/v1alpha1/schema-alignment/`, and every generated `.binpb`
+  fixture that uses the shared wire helpers.
 
 The documentation repository supplies the following three-clause BSD license:
 
@@ -379,7 +379,7 @@ Sources:
 The SEC 1 and SEC 2 material is not relicensed under Apache-2.0. YamlSigil is
 not affiliated with, sponsored by, or endorsed by SECG or Certicom Corp.
 
-The six malformed-signature YAML fixtures in `conformance/alg-ecdsa/`
+The six malformed-signature YAML fixtures in `conformance/v1alpha1/alg-ecdsa/`
 repackage the existing protobuf rejection cases with unchanged payload and
 signature octets. Their range boundaries use the SEC 2 Version 2.0 section
 2.4.2 curve order, and their raw encoding uses SEC 1 Version 2.0 section C.5.

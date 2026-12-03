@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: Copyright 2026 NVIDIA CORPORATION & AFFILIATES
 // SPDX-License-Identifier: Apache-2.0
 
-//! Generator for `conformance/verification-runtime/` fixtures.
+//! Generator for `conformance/v1alpha1/verification-runtime/` fixtures.
 //!
 //! These fixtures drive the runtime result distinctions in
-//! `verification-api.md`: implemented algorithm, unsupported algorithm,
+//! `v1alpha1/verification-api.md`: implemented algorithm, unsupported algorithm,
 //! successful verification, and cryptographic mismatch. The key representation
 //! and resolution mechanism remain implementation-defined; the generated
 //! sidecar describes the required semantics.
@@ -115,7 +115,7 @@ pub fn generate(dir: &PinnedDir) -> std::io::Result<()> {
                 "# ECDSA procedures and parameters derive from FIPS 186-5, Standards for\n",
                 "# Efficient Cryptography 1 (SEC 1), and Standards for Efficient\n",
                 "# Cryptography 2 (SEC 2). They are not relicensed under Apache-2.0.\n",
-                "# See ../../THIRD_PARTY_NOTICES.md for source terms and caveats.\n",
+                "# See ../../../THIRD_PARTY_NOTICES.md for source terms and caveats.\n",
                 "# The test-only private scalar, nonce, and payloads are locally selected.\n\n",
                 "algorithm: ECDSA_SECP256R1_SHA256_RAW_RS64\n",
                 "private scalar d (hex): {d_hex}\n",

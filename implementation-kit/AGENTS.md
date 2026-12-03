@@ -1,4 +1,4 @@
-# Implementation kit
+# Language Implementation Kit
 
 This directory is a non-normative kit for building a `YamlSigil.v1alpha1`
 implementation in a language other than Rust. Two different tasks bring
@@ -11,14 +11,14 @@ an agent here, and they need different things.
 
 ## Build an implementation
 
-Read [`README.md`](./README.md) first, then
-[`implementation-prompt.md`](./implementation-prompt.md). The prompt is
+Read [`README.md`](README.md) first, then
+[`implementation-prompt.md`](implementation-prompt.md). The prompt is
 the working instruction set. The README explains the reasoning behind it
 and the traps that generated code does not solve on its own, so read
 both before writing code.
 
-The specification is authoritative and sits in the parent directory of
-this one. Start from [`../README.md`](../README.md), which indexes the
+The versioned specification is authoritative. Start from
+[`../v1alpha1/README.md`](../v1alpha1/README.md), which indexes the
 API documents, algorithm profiles, hard rules, verifier states, and
 known deficiencies, and read the documents it points at for the
 surfaces being implemented. This kit is not authoritative, and neither
@@ -38,7 +38,7 @@ Work in this order.
    using whatever the target language uses for interface contracts, and
    implement against it.
 4. Build a conformance harness from
-   [`conformance-manifest.json`](./conformance-manifest.json) and the
+   [`conformance-manifest.json`](v1alpha1/conformance-manifest.json) and the
    fixture documentation it points at.
 5. Cross-test against `yaml-sigil-rs` where that helps.
 
@@ -81,7 +81,7 @@ field-handling requirements all belong in the specification, not here.
 ### Known deficiencies and future changes
 
 Where the specification records a
-[Known Deficiency](../README.md#known-deficiencies), the kit MUST NOT
+[Known Deficiency](../v1alpha1/README.md#known-deficiencies), the kit MUST NOT
 leave an implementer trying to build something the specification does
 not expect to be buildable. Say what is unreachable, say what the
 honest alternative is, and link the entry.
@@ -101,8 +101,8 @@ links are therefore correct throughout, and resolve both in a clone and
 on GitHub.
 
 The bootstrap prompt appears twice — near the top of
-[`README.md`](./README.md) and under "DIY Implementations" in the
-repository-root [`README.md`](../README.md). Keep both copies in
+[`README.md`](README.md) and under "DIY Implementations" in the
+versioned [`README.md`](../v1alpha1/README.md). Keep both copies in
 agreement, and update them if this directory ever moves.
 
 ### Audience
@@ -121,25 +121,25 @@ and the kit should not read as though it does.
 ### Maintenance triggers
 
 The kit links outward heavily, so a major change elsewhere in the
-repository can silently break it. Re-check [`README.md`](./README.md)
-and [`implementation-prompt.md`](./implementation-prompt.md) whenever
+repository can silently break it. Re-check [`README.md`](README.md)
+and [`implementation-prompt.md`](implementation-prompt.md) whenever
 any of the following change:
 
-- The "Known Deficiencies" list in the repository-root
-  [`README.md`](../README.md), or its anchor. The kit directs
+- The "Known Deficiencies" list in the versioned
+  [`README.md`](../v1alpha1/README.md), or its anchor. The kit directs
   implementers there before they design around a conformance profile,
   and calls out the unreachable-`Strict` entry by name.
 - The algorithm profile documents under
   [`../algorithms/`](../algorithms/), including their filenames. The kit
   links both by path.
-- The [`../conformance/schema-alignment/`](../conformance/schema-alignment/)
+- The [`../conformance/v1alpha1/schema-alignment/`](../conformance/v1alpha1/schema-alignment/)
   suite, which the kit cites for the YAML/protobuf algorithm-spelling
   split.
 - The `proto/` tree, the Buf plugin pins in the `buf.gen.*.yaml`
   templates, or the generated-code runtime dependencies. See
   "Coordinated Buf upgrades" in the repository-root
   [`AGENTS.md`](../AGENTS.md).
-- [`conformance-manifest.json`](./conformance-manifest.json), whenever
+- [`conformance-manifest.json`](v1alpha1/conformance-manifest.json), whenever
   fixtures are added, removed, or renamed.
 
 ### Generation templates
@@ -160,3 +160,13 @@ buf generate --template "$kit/buf.gen.go.yaml" --output .
 The templates exclude `SigningService`, `TranscriptionService`, and
 `VerificationService` by fully qualified type name. Generated output
 MUST contain no service descriptors, gRPC stubs, or Connect stubs.
+
+## Frozen source selection
+
+Select the frozen `v1alpha1` contract at an exact reviewed specification
+commit. Its prose starts at `../v1alpha1/README.md`; algorithms and fixtures
+live under `../algorithms/v1alpha1/` and `../conformance/v1alpha1/`.
+The repository-relative manifest is `v1alpha1/conformance-manifest.json`.
+The shared templates select `yaml_sigil/v1alpha1` within `proto/` and exclude
+all three service definitions. Kit maintenance must preserve the frozen
+contract. Book navigation and draft lifecycle follow separately.

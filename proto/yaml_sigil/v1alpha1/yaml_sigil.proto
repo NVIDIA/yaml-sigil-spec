@@ -21,7 +21,7 @@ message SignedYamlArtifact {
 }
 
 // Signature algorithm identifier. YAML form uses the canonical names without
-// the `ALGORITHM_` prefix; see README.md for the mapping table.
+// the `ALGORITHM_` prefix; see v1alpha1/README.md for the mapping table.
 enum Algorithm {
   // Invalid runtime value. Signers reject it; verifiers map it to
   // MalformedAttemptedSigned.

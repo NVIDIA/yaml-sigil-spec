@@ -3,8 +3,9 @@
 
 //! Rebuild every fixture in every conformance subdirectory.
 //!
-//! Write fixtures under `$CONFORMANCE_ROOT`, which defaults to `/work`
-//! for the container's volume mount.
+//! Write fixtures under `$CONFORMANCE_ROOT/v1alpha1/<suite>`. The root defaults
+//! to `/work` for the container's volume mount. `CONFORMANCE_VERSION` defaults
+//! to `v1alpha1` only when unset; no other version is supported.
 //!
 //! From `conformance/rebuild-rs/`, run locally with:
 //!
@@ -52,6 +53,15 @@ const SUBDIRS: &[(&str, Generator)] = &[
 ];
 
 fn main() -> ExitCode {
+    // Validate selection before opening or creating any output directory.
+    let version = match env::var("CONFORMANCE_VERSION") {
+        Ok(value) if value == "v1alpha1" => value,
+        Err(env::VarError::NotPresent) => "v1alpha1".to_string(),
+        _ => {
+            eprintln!("CONFORMANCE_VERSION must be v1alpha1 (or unset)");
+            return ExitCode::FAILURE;
+        }
+    };
     let root_str = env::var("CONFORMANCE_ROOT").unwrap_or_else(|_| "/work".to_string());
     let root = match PathBuf::from(&root_str).canonicalize() {
         Ok(p) => p,
@@ -67,11 +77,21 @@ fn main() -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
+    let version_dir = match root_dir.ensure_child(&version) {
+        Ok(dir) => dir,
+        Err(e) => {
+            eprintln!("cannot pin version directory {version}: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
     for (name, generator) in SUBDIRS {
-        let subdir = match root_dir.open_child(name) {
+        let subdir = match version_dir.ensure_child(name) {
             Ok(dir) => dir,
             Err(e) => {
-                eprintln!("cannot pin subdirectory {}: {e}", root.join(name).display());
+                eprintln!(
+                    "cannot pin subdirectory {}: {e}",
+                    root.join(&version).join(name).display()
+                );
                 return ExitCode::FAILURE;
             }
         };

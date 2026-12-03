@@ -23,8 +23,8 @@ https://github.com/NVIDIA/yaml-sigil-spec/tree/main/implementation-kit
 ```
 
 The rest of this document and
-[`implementation-prompt.md`](./implementation-prompt.md) describe what that
-work involves. Read them together with [AGENTS.md](./AGENTS.md), the entry
+[`implementation-prompt.md`](implementation-prompt.md) describe what that
+work involves. Read them together with [AGENTS.md](AGENTS.md), the entry
 point for agents with a local copy. All three provide complementary guidance
 for the same implementation task.
 
@@ -32,12 +32,12 @@ for the same implementation task.
 
 | File | Purpose |
 | --- | --- |
-| [`AGENTS.md`](./AGENTS.md) | Agent entry point and guidance for using or maintaining the kit. |
-| [`implementation-prompt.md`](./implementation-prompt.md) | Reusable prompt for a language implementation. |
-| [`buf.gen.go.yaml`](./buf.gen.go.yaml) | Go protobuf message generation. |
-| [`buf.gen.python.yaml`](./buf.gen.python.yaml) | Python protobuf message and type-stub generation. |
-| [`buf.gen.typescript.yaml`](./buf.gen.typescript.yaml) | TypeScript protobuf message generation. |
-| [`conformance-manifest.json`](./conformance-manifest.json) | Non-normative fixture discovery and expectation index. |
+| [`AGENTS.md`](AGENTS.md) | Agent entry point and guidance for using or maintaining the kit. |
+| [`implementation-prompt.md`](implementation-prompt.md) | Reusable prompt for a language implementation. |
+| [`buf.gen.go.yaml`](buf.gen.go.yaml) | Go protobuf message generation. |
+| [`buf.gen.python.yaml`](buf.gen.python.yaml) | Python protobuf message and type-stub generation. |
+| [`buf.gen.typescript.yaml`](buf.gen.typescript.yaml) | TypeScript protobuf message generation. |
+| [`conformance-manifest.json`](v1alpha1/conformance-manifest.json) | Non-normative fixture discovery and expectation index. |
 
 ## Track your inputs
 
@@ -169,7 +169,7 @@ gRPC stubs, or Connect stubs.
 
 ## Plan around the known deficiencies
 
-The specification's [Known Deficiencies](../README.md#known-deficiencies) are
+The specification's [Known Deficiencies](../v1alpha1/README.md#known-deficiencies) are
 the places where it does not expect an implementation to do what a careful
 reader might otherwise attempt. Read them before designing around a conformance
 profile.
@@ -184,7 +184,7 @@ what the decoder actually does.
 
 **The two forms spell algorithm names differently**, and the YAML form rejects
 the protobuf-prefixed spelling. The
-[schema-alignment suite](../conformance/schema-alignment/README.md) covers this
+[schema-alignment suite](../conformance/v1alpha1/schema-alignment/README.md) covers this
 with fixtures. Map between the spellings rather than reusing a generated enum
 value name as a YAML `alg`.
 
@@ -312,8 +312,8 @@ handle-reuse and caching mistakes that otherwise surface as intermittent
 verification failures.
 
 Whichever backend is used, check it against the algorithm profiles —
-[Ed25519](../algorithms/01-ED25519_PUREEDDSA_RAW_RS64_CANONICAL.md) and
-[ECDSA P-256](../algorithms/02-ECDSA_SECP256R1_SHA256_RAW_RS64.md) — rather than
+[Ed25519](../algorithms/v1alpha1/01-ED25519_PUREEDDSA_RAW_RS64_CANONICAL.md) and
+[ECDSA P-256](../algorithms/v1alpha1/02-ECDSA_SECP256R1_SHA256_RAW_RS64.md) — rather than
 assuming the library agrees. Signature encoding, which S-values are accepted,
 public key encoding, and whether an API hashes the message or expects a prehash
 are all places where common libraries default to something the profiles do not
@@ -332,8 +332,8 @@ of [`yaml-sigil-rs/examples/github-keys`](https://github.com/NVIDIA/yaml-sigil-r
 as a behavioral reference. Leave out GitHub identity discovery, login, and key
 registration. Select keys locally and use the implementation's public APIs.
 For key selection and trust semantics, consult the specification's
-[Verification API](../verification-api.md) and
-[signature-document guidance](../README.md#the-signature-document).
+[Verification API](../v1alpha1/verification-api.md) and
+[signature-document guidance](../v1alpha1/README.md#the-signature-document).
 
 Use whatever runnable form fits the language ecosystem, including an example
 binary, script, notebook, or small application. Ecosystem conventions take
@@ -433,7 +433,7 @@ artifact and complements the specification's conformance suites.
 
 ## Use the conformance manifest
 
-[`conformance-manifest.json`](./conformance-manifest.json) groups all fixture
+[`conformance-manifest.json`](v1alpha1/conformance-manifest.json) groups all fixture
 assets into stable cases. Paths are relative to the repository root. Each case
 names its operation, form and profile context, and typed expectations or
 property assertions.

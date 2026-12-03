@@ -1,18 +1,18 @@
 // SPDX-FileCopyrightText: Copyright 2026 NVIDIA CORPORATION & AFFILIATES
 // SPDX-License-Identifier: Apache-2.0
 
-//! Generator for `conformance/schema-alignment/` fixtures.
+//! Generator for `conformance/v1alpha1/schema-alignment/` fixtures.
 //!
 //! Drives the cross-walk between four authoritative artifacts:
 //!
-//! - The repo-level `README.md` "The Signature Document" section,
+//! - The repo-level `v1alpha1/README.md` "The Signature Document" section,
 //!   which lists the canonical (non-prefixed) algorithm names.
 //! - `proto/yaml_sigil/v1alpha1/yaml_sigil.proto`,
 //!   which assigns integer values to each algorithm in the protobuf
 //!   `Algorithm` enum (slot `1` = Ed25519, slot `2` = ECDSA).
 //! - `schema/YamlSigilSignature.v1alpha1.schema.json`, which restricts
 //!   the YAML `alg` field to the canonical (non-prefixed) string set.
-//! - `verification-api.md` "Algorithm Policy", which maps
+//! - `v1alpha1/verification-api.md` "Algorithm Policy", which maps
 //!   schema-unknown names and integers plus `ALGORITHM_UNSPECIFIED`
 //!   to `MalformedAttemptedSigned`. It reserves
 //!   `SignedButAlgorithmUnsupported` for schema-defined algorithms
